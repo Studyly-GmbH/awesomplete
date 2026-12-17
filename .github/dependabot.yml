@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: testing
+    # Without a lockfile, updates within the existing version range only show up if package.json itself is bumped
+    versioning-strategy: increase
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Vienna
+    # Same cooldown as in the ckeditor5 repo; must stay > min-release-age in its .npmrc
+    cooldown:
+      default-days: 15
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Majors need code/config migrations Dependabot can't do; they are done together during the Angular update
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
